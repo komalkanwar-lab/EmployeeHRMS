@@ -1,0 +1,78 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\DesignationController;
+use App\Http\Controllers\UserController;
+
+/*
+|--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+*/
+
+// Login Page
+Route::get('/', [LoginController::class, 'index'])->name('login');
+// Login Submit
+Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+
+/*
+|--------------------------------------------------------------------------
+| Protected Routes (All Logged-in Users)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['check.login'])->group(function () {
+    // Dashboard (Admin, HR, Employee)
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+    // Logout
+    Route::post('/logout', [LoginController::class, 'logout'])
+        ->name('logout');
+
+    Route::get('/employee/my-profile', [EmployeeController::class, 'myProfile'])
+        ->name('employee.profile');
+    Route::get('/employee/my-profile/edit', [EmployeeController::class, 'editProfile'])
+        ->name('employee.profile.edit');
+    Route::put('/employee/my-profile/update', [EmployeeController::class, 'updateProfile'])
+        ->name('employee.profile.update');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin & HR Shared View Group
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['check.login', 'role:Admin,HR'])->group(function () {
+    Route::resource('employees', EmployeeController::class)->except(['destroy']);
+    Route::resource('departments', DepartmentController::class);
+    Route::resource('designations', DesignationController::class);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin Only Group
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['check.login', 'role:Admin'])->group(function () {
+    Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
+    Route::resource('users', UserController::class);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Employee Routes
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['check.login', 'role:Employee'])
+    ->prefix('employee')
+    ->name('employee.')
+    ->group(function () {
+        Route::get('/my-profile', [EmployeeController::class, 'myProfile'])
+            ->name('profile');
+    });
+    
+?>

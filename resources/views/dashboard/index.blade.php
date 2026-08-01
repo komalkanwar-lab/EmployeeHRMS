@@ -122,7 +122,7 @@
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <!-- Employee Master -->
-                <a href="{{ route('employees.index') }}" class="flex flex-col items-center justify-center p-6 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl text-white text-center shadow-md transition-all hover:scale-[1.03] duration-300 hover:shadow-lg">
+                <a href="{{ route('employees.index') }}" class="flex flex-col items-center justify-center p-6 bg-gradient-employee-card rounded-2xl text-white text-center shadow-md transition-all hover:scale-[1.03] duration-300 hover:shadow-lg">
                     <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl mb-3 shadow-inner">
                         <i class="fa-solid fa-address-card text-lg"></i>
                     </div>
@@ -131,22 +131,22 @@
                 </a>
 
                 <!-- Departments -->
-                <div class="flex flex-col items-center justify-center p-6 bg-slate-50/30 border border-slate-100 rounded-2xl text-center">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50/80 text-emerald-600 flex items-center justify-center text-xl mb-3 shadow-sm border border-emerald-100/30">
-                        <i class="fa-solid fa-sitemap"></i>
+                <a href="{{ route('departments.index') }}" class="flex flex-col items-center justify-center p-6 bg-gradient-employee-card rounded-2xl text-white text-center shadow-md transition-all hover:scale-[1.03] duration-300 hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-sitemap text-lg"></i>
                     </div>
-                    <span class="text-sm font-semibold text-slate-800 block">Departments</span>
-                    <span class="text-[9px] bg-slate-100/80 text-slate-400 px-2 py-0.5 rounded-full uppercase tracking-wider font-bold scale-90 mt-2">Coming Soon</span>
-                </div>
+                    <span class="text-sm font-bold block">Departments</span>
+                    <span class="text-[10px] opacity-80 mt-1">Manage Offices</span>
+                </a>
 
                 <!-- Designations -->
-                <div class="flex flex-col items-center justify-center p-6 bg-slate-50/30 border border-slate-100 rounded-2xl text-center">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50/80 text-amber-600 flex items-center justify-center text-xl mb-3 shadow-sm border border-amber-100/30">
-                        <i class="fa-solid fa-briefcase"></i>
+                <a href="{{ route('designations.index') }}" class="flex flex-col items-center justify-center p-6 bg-gradient-employee-card rounded-2xl text-white text-center shadow-md transition-all hover:scale-[1.03] duration-300 hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-briefcase text-lg"></i>
                     </div>
-                    <span class="text-sm font-semibold text-slate-800 block">Designations</span>
-                    <span class="text-[9px] bg-slate-100/80 text-slate-400 px-2 py-0.5 rounded-full uppercase tracking-wider font-bold scale-90 mt-2">Coming Soon</span>
-                </div>
+                    <span class="text-sm font-bold block">Designations</span>
+                    <span class="text-[10px] opacity-80 mt-1">Manage Positions</span>
+                </a>
             </div>
         </div>
 
