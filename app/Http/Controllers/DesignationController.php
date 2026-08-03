@@ -4,13 +4,21 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Designation;
+use App\Http\Requests\DesignationRequest;
 
 class DesignationController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $designations = Designation::paginate(10);
-        return view('designations.index', compact('designations'));
+        $search = $request->input('search');
+
+        $designations = Designation::when($search, function ($query, $search) {
+            $query->where('title', 'like', "%{$search}%");
+        })->paginate(10);
+        
+        $designations->appends(['search' => $search]);
+
+        return view('designations.index', compact('designations', 'search'));
     }
 
     public function create()
@@ -19,12 +27,8 @@ class DesignationController extends Controller
         return view('designations.create', compact('designation'));
     }
 
-    public function store(Request $request)
+    public function store(DesignationRequest $request)
     {
-        $request->validate([
-            'title' => 'required|unique:designations,title',
-        ]);
-
         Designation::create($request->all());
 
         return redirect()->route('designations.index')
@@ -36,12 +40,8 @@ class DesignationController extends Controller
         return view('designations.edit', compact('designation'));
     }
 
-    public function update(Request $request, Designation $designation)
+    public function update(DesignationRequest $request, Designation $designation)
     {
-        $request->validate([
-            'title' => 'required|unique:designations,title,' . $designation->id,
-        ]);
-
         $designation->update($request->all());
 
         return redirect()->route('designations.index')

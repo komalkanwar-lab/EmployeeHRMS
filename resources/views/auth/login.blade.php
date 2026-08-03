@@ -62,7 +62,11 @@
                 </div>
             </form>
 
-            <div class="mt-8 text-center text-sm text-gray-500">
+            <div class="mt-6 text-center text-sm text-gray-600">
+                Don't have an account? <a href="{{ route('register') }}" class="text-indigo-600 font-bold hover:underline">Register here</a>
+            </div>
+
+            <div class="mt-6 text-center text-sm text-gray-500 border-t pt-4">
                 Employee Human Resource Management System
             </div>
         </div>

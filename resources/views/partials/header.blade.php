@@ -55,6 +55,9 @@
                             <i class="fa-regular fa-user text-slate-400"></i> My Profile
                         </a>
                     @endif
+                    <a href="{{ route('password.change') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                        <i class="fa-solid fa-key text-slate-400"></i> Change Password
+                    </a>
                     <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors border-t border-slate-100">
                         <i class="fa-solid fa-power-off text-red-400"></i> Logout
                     </a>

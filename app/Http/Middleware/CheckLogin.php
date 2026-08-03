@@ -5,10 +5,11 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
 
 class CheckLogin {
     public function handle(Request $request, Closure $next): Response {
-        if (!session()->has('user_id')) {
+        if (!Auth::check()) {
             return redirect()
                 ->route('login')
                 ->with('error', 'Session Expired. Please log in again.');

@@ -13,11 +13,27 @@ class DashboardController extends Controller {
         $totalDesignations = Designation::count();
         $activeEmployees = Employee::where('status', 'Active')->count();
 
+        $employeesByDepartment = Employee::join('departments', 'employees.department_id', '=', 'departments.id')
+            ->select('departments.name as department', \DB::raw('COUNT(employees.id) as total'))
+            ->groupBy('departments.name')
+            ->get();
+
+        $probationEmployees = Employee::where('employment_type', 'Probation')
+            ->orWhere('status', 'Probation')
+            ->get();
+
+        $recentJoiners = Employee::orderBy('joining_date', 'desc')
+            ->take(5)
+            ->get();
+
         return view('dashboard.index', compact(
             'totalEmployees',
             'totalDepartments',
             'totalDesignations',
-            'activeEmployees'
+            'activeEmployees',
+            'employeesByDepartment',
+            'probationEmployees',
+            'recentJoiners'
         ));
     }
 }

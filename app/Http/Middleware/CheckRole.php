@@ -5,14 +5,15 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
 
 class CheckRole {
     public function handle(Request $request, Closure $next, ...$roles) {
-        if (!session()->has('role')) {
+        if (!Auth::check()) {
             return redirect()->route('login');
         }
 
-        if (!in_array(session('role'), $roles)) {
+        if (!in_array(Auth::user()->role, $roles)) {
             return redirect()->route('dashboard')
                 ->with('error', 'You are not authorized to access this page.');
         }

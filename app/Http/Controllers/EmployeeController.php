@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Models\Department;
+use App\Models\Designation;
 use Illuminate\Http\Request;
+use App\Http\Requests\EmployeeRequest;
 use Carbon\Carbon;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -22,8 +25,8 @@ class EmployeeController extends Controller
             });
         }
 
-        if ($request->filled('department')) {
-            $query->where('department', $request->input('department'));
+        if ($request->filled('department_id')) {
+            $query->where('department_id', $request->input('department_id'));
         }
 
         if ($request->filled('status')) {
@@ -36,57 +39,20 @@ class EmployeeController extends Controller
         $probationEmployees = Employee::where('status', 'Probation')->count();
         $noticeEmployees = Employee::where('status', 'Notice Period')->count();
 
-        return view('employee.index', compact('employees', 'totalEmployees', 'activeEmployees', 'probationEmployees', 'noticeEmployees'));
+        $departments = Department::all();
+        return view('employee.index', compact('employees', 'totalEmployees', 'activeEmployees', 'probationEmployees', 'noticeEmployees', 'departments'));
     }
 
     public function create()
     {
         $employee = new Employee();
-        return view('employee.create', compact('employee'));
+        $departments = Department::all();
+        $designations = Designation::all();
+        return view('employee.create', compact('employee', 'departments', 'designations'));
     }
 
-    public function store(Request $request)
+    public function store(EmployeeRequest $request)
     {
-    
-        $request->validate([
-            'emp_name'      => 'required',
-            'emp_code'      => 'required|unique:employees,emp_code',
-            'email'         => 'required|email|unique:employees,email',
-            'mobile'        => 'required|digits:10',
-            'dob'           => 'required|date',
-            'department'    => 'required',
-            'designation'   => 'required',
-            'other_designation' => 'required_if:designation,Others',
-            'joining_date'  => 'required|date|before_or_equal:today',
-            'emp_type'      => 'required|in:Permanent,Contract,Intern',
-            'status'        => 'required|in:Active,Probation,Notice Period',
-        ], [
-            'emp_name.required'             => 'Employee Name is mandatory.',
-            'emp_code.required'             => 'Employee Code is mandatory.',
-            'emp_code.unique'               => 'Employee Code must be unique.',
-            'email.required'                => 'Email Address is mandatory.',
-            'email.email'                   => 'Email must be in a valid format.',
-            'email.unique'                  => 'Email Address must be unique.',
-            'mobile.required'               => 'Mobile number is mandatory.',
-            'mobile.digits'                 => 'Mobile number must contain exactly 10 digits.',
-            'department.required'           => 'Department must be selected.',
-            'designation.required'          => 'Designation must be selected.',
-            'joining_date.required'         => 'Date of Joining is mandatory.',
-            'joining_date.before_or_equal'  => 'Date of Joining cannot be a future date.',
-            'emp_type.required'             => 'Employment Type is mandatory.',
-            'emp_type.in'                   => 'Invalid Employment Type selected.',
-            'status.required'               => 'Employment Status is mandatory.',
-            'status.in'                     => 'Invalid Employment Status selected.',
-            'other_designation.required_if' => 'Custom designation is required when Others is selected.',
-        ]);
-
-        $age = Carbon::parse($request->dob)->age;
-        if ($age < 18) {
-            return back()
-                ->withErrors(['dob' => 'Employee should be at least 18 years old.'])
-                ->withInput();
-        }
-
        $employee = Employee::create([
             'emp_name'        => $request->emp_name,
             'emp_code'        => $request->emp_code,
@@ -96,8 +62,8 @@ class EmployeeController extends Controller
             'email'           => $request->email,
             'blood'           => $request->blood,
             'marital'         => $request->marital,
-            'department'      => $request->department,
-            'designation'     => $request->designation === 'Others' ? $request->other_designation : $request->designation,
+            'department_id'   => $request->department_id,
+            'designation_id'  => $request->designation_id,
             'employment_type' => $request->emp_type,
             'joining_date'    => $request->joining_date,
             'manager'         => $request->manager,
@@ -119,7 +85,7 @@ class EmployeeController extends Controller
             'username'    => strtolower($employee->emp_code), // or email
             'email'       => $employee->email,
             'password'    => Hash::make('123456'),
-            'role' => $request->department == 'HR'
+            'role' => (Department::find($request->department_id)?->name == 'HR')
                         ? 'HR'
                         : 'Employee',
             'status'      => 'Active',
@@ -136,50 +102,13 @@ class EmployeeController extends Controller
 
     public function edit(Employee $employee)
     {
-        return view('employee.edit', compact('employee'));
+        $departments = Department::all();
+        $designations = Designation::all();
+        return view('employee.edit', compact('employee', 'departments', 'designations'));
     }
 
-    public function update(Request $request, Employee $employee)
+    public function update(EmployeeRequest $request, Employee $employee)
     {
-        $request->validate([
-            'emp_name'      => 'required',
-            'emp_code'      => 'required|unique:employees,emp_code,' . $employee->id,
-            'email'         => 'required|email|unique:employees,email,' . $employee->id,
-            'mobile'        => 'required|digits:10',
-            'dob'           => 'required|date',
-            'department'    => 'required',
-            'designation'   => 'required',
-            'other_designation' => 'required_if:designation,Others',
-            'joining_date'  => 'required|date|before_or_equal:today',
-            'emp_type'      => 'required|in:Permanent,Contract,Intern',
-            'status'        => 'required|in:Active,Probation,Notice Period',
-        ], [
-            'emp_name.required'             => 'Employee Name is mandatory.',
-            'emp_code.required'             => 'Employee Code is mandatory.',
-            'emp_code.unique'               => 'Employee Code must be unique.',
-            'email.required'                => 'Email Address is mandatory.',
-            'email.email'                   => 'Email must be in a valid format.',
-            'email.unique'                  => 'Email Address must be unique.',
-            'mobile.required'               => 'Mobile number is mandatory.',
-            'mobile.digits'                 => 'Mobile number must contain exactly 10 digits.',
-            'department.required'           => 'Department must be selected.',
-            'designation.required'          => 'Designation must be selected.',
-            'joining_date.required'         => 'Date of Joining is mandatory.',
-            'joining_date.before_or_equal'  => 'Date of Joining cannot be a future date.',
-            'emp_type.required'             => 'Employment Type is mandatory.',
-            'emp_type.in'                   => 'Invalid Employment Type selected.',
-            'status.required'               => 'Employment Status is mandatory.',
-            'status.in'                     => 'Invalid Employment Status selected.',
-            'other_designation.required_if' => 'Custom designation is required when Others is selected.',
-        ]);
-
-        $age = Carbon::parse($request->dob)->age;
-        if ($age < 18) {
-            return back()
-                ->withErrors(['dob' => 'Employee should be at least 18 years old.'])
-                ->withInput();
-        }
-
         $employee->update([
             'emp_name'        => $request->emp_name,
             'emp_code'        => $request->emp_code,
@@ -189,8 +118,8 @@ class EmployeeController extends Controller
             'email'           => $request->email,
             'blood'           => $request->blood,
             'marital'         => $request->marital,
-            'department'      => $request->department,
-            'designation'     => $request->designation === 'Others' ? $request->other_designation : $request->designation,
+            'department_id'   => $request->department_id,
+            'designation_id'  => $request->designation_id,
             'employment_type' => $request->emp_type,
             'joining_date'    => $request->joining_date,
             'manager'         => $request->manager,
@@ -209,11 +138,12 @@ class EmployeeController extends Controller
         // Sync with associated User model
         $user = User::where('employee_id', $employee->id)->first();
         if ($user) {
+            $dept = Department::find($employee->department_id);
             $user->update([
                 'full_name' => $employee->emp_name,
                 'email'     => $employee->email,
                 'username'  => strtolower($employee->emp_code),
-                'role'      => $employee->department == 'HR' ? 'HR' : 'Employee',
+                'role'      => ($dept && $dept->name == 'HR') ? 'HR' : 'Employee',
             ]);
         }
 

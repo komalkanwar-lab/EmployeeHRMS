@@ -3,17 +3,13 @@
     {{-- Department --}}
     <div>
         <label class="label"> Department <span class="text-red-500">*</span> </label>
-        <select name="department" class="input" {{ (isset($readonly) && $readonly) ? 'disabled' : '' }}>
+        <select name="department_id" class="input" {{ (isset($readonly) && $readonly) ? 'disabled' : '' }}>
             <option value="">Select</option>
-            <option value="HR" {{ old('department', isset($employee) ? $employee->department : '') == 'HR' ? 'selected' : '' }}>HR</option>
-            <option value="IT" {{ old('department', isset($employee) ? $employee->department : '') == 'IT' ? 'selected' : '' }}>IT</option>
-            <option value="Finance" {{ old('department', isset($employee) ? $employee->department : '') == 'Finance' ? 'selected' : '' }}>Finance</option>
-            <option value="Marketing" {{ old('department', isset($employee) ? $employee->department : '') == 'Marketing' ? 'selected' : '' }}>Marketing</option>
-            <option value="Import/Export" {{ old('department', isset($employee) ? $employee->department : '') == 'Import/Export' ? 'selected' : '' }}>Import/Export</option>
-            <option value="Africa Department" {{ old('department', isset($employee) ? $employee->department : '') == 'Africa Department' ? 'selected' : '' }}>Africa Department</option>
-            <option value="Others" {{ old('department', isset($employee) ? $employee->department : '') == 'Others' ? 'selected' : '' }}>Others</option>
+            @foreach($departments as $dept)
+                <option value="{{ $dept->id }}" {{ old('department_id', isset($employee) ? $employee->department_id : '') == $dept->id ? 'selected' : '' }}>{{ $dept->name }}</option>
+            @endforeach
         </select>
-        @error('department')
+        @error('department_id')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
     </div>
@@ -21,30 +17,15 @@
     {{-- Designation --}}
     <div>
         <label class="label"> Designation <span class="text-red-500">*</span> </label>
-        @php
-            $predefinedDesignations = ['Developer', 'Manager', 'Analyst', 'HR Executive', 'Sales Executive'];
-            $storedDesignation = isset($employee) ? $employee->designation : '';
-            $isCustomDesignation = !empty($storedDesignation) && !in_array($storedDesignation, $predefinedDesignations);
-            $selectedDesignation = old('designation', $isCustomDesignation ? 'Others' : $storedDesignation);
-        @endphp
-        <select name="designation" id="designation" class="input" onchange="showOtherDesignation()" {{ (isset($readonly) && $readonly) ? 'disabled' : '' }}>
+        <select name="designation_id" class="input" {{ (isset($readonly) && $readonly) ? 'disabled' : '' }}>
             <option value="">Select</option>
-            <option value="Developer" {{ $selectedDesignation == 'Developer' ? 'selected' : '' }}>Developer</option>
-            <option value="Manager" {{ $selectedDesignation == 'Manager' ? 'selected' : '' }}>Manager</option>
-            <option value="Analyst" {{ $selectedDesignation == 'Analyst' ? 'selected' : '' }}>Analyst</option>
-            <option value="HR Executive" {{ $selectedDesignation == 'HR Executive' ? 'selected' : '' }}>HR Executive</option>
-            <option value="Sales Executive" {{ $selectedDesignation == 'Sales Executive' ? 'selected' : '' }}>Sales Executive</option>
-            <option value="Others" {{ $selectedDesignation == 'Others' ? 'selected' : '' }}>Others</option>
+            @foreach($designations as $desg)
+                <option value="{{ $desg->id }}" {{ old('designation_id', isset($employee) ? $employee->designation_id : '') == $desg->id ? 'selected' : '' }}>{{ $desg->title }}</option>
+            @endforeach
         </select>
-        @error('designation')
+        @error('designation_id')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
-    </div>
-
-    {{-- Other Designation --}}
-    <div id="otherDesignationDiv" class="{{ $selectedDesignation == 'Others' ? '' : 'hidden' }}">
-        <label class="label"> Enter Designation </label>
-        <input type="text" name="other_designation" class="input" value="{{ old('other_designation', $isCustomDesignation ? $storedDesignation : '') }}" placeholder="Enter designation" {{ (isset($readonly) && $readonly) ? 'disabled' : '' }}>
     </div>
 
     {{-- Employment Type --}}
@@ -88,15 +69,3 @@
         </select>
     </div>
 </div>
-
-<script>
-function showOtherDesignation() {
-    let designation = document.getElementById("designation").value;
-    let div = document.getElementById("otherDesignationDiv");
-    if (designation === "Others") {
-        div.classList.remove("hidden");
-    } else {
-        div.classList.add("hidden");
-    }
-}
-</script>

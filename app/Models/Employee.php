@@ -18,8 +18,8 @@ class Employee extends Model {
         'blood',
         'marital',
         // Employment Information
-        'department',
-        'designation',
+        'department_id',
+        'designation_id',
         'employment_type',
         'joining_date',
         'manager',
@@ -45,5 +45,13 @@ class Employee extends Model {
 
     public function user() {
         return $this->hasOne(User::class, 'employee_id');
+    }
+
+    public function department() {
+        return $this->belongsTo(Department::class);
+    }
+
+    public function designation() {
+        return $this->belongsTo(Designation::class);
     }
 }

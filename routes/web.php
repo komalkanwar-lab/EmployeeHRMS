@@ -19,6 +19,10 @@ Route::get('/', [LoginController::class, 'index'])->name('login');
 // Login Submit
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 
+// Registration
+Route::get('/register', [\App\Http\Controllers\RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register', [\App\Http\Controllers\RegisterController::class, 'register'])->name('register.submit');
+
 /*
 |--------------------------------------------------------------------------
 | Protected Routes (All Logged-in Users)
@@ -32,6 +36,10 @@ Route::middleware(['check.login'])->group(function () {
     // Logout
     Route::post('/logout', [LoginController::class, 'logout'])
         ->name('logout');
+        
+    // Change Password
+    Route::get('/change-password', [\App\Http\Controllers\PasswordController::class, 'edit'])->name('password.change');
+    Route::put('/change-password', [\App\Http\Controllers\PasswordController::class, 'update'])->name('password.update');
 
     Route::get('/employee/my-profile', [EmployeeController::class, 'myProfile'])
         ->name('employee.profile');

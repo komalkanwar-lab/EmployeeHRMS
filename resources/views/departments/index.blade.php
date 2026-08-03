@@ -11,11 +11,23 @@
                 Manage organization departments.
             </p>
         </div>
-        <a href="{{ route('departments.create') }}"
-            class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all cursor-pointer">
-            <i class="fa-solid fa-plus text-sm"></i>
-            <span>Add Department</span>
-        </a>
+        <div class="flex flex-col sm:flex-row gap-3">
+            <form action="{{ route('departments.index') }}" method="GET" class="relative">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search departments..." class="pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all w-full sm:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                @if(request('search'))
+                    <a href="{{ route('departments.index') }}" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500">
+                        <i class="fa-solid fa-xmark"></i>
+                    </a>
+                @endif
+            </form>
+
+            <a href="{{ route('departments.create') }}"
+                class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all cursor-pointer flex-shrink-0">
+                <i class="fa-solid fa-plus text-sm"></i>
+                <span>Add Department</span>
+            </a>
+        </div>
     </div>
 
     @if(session('success'))

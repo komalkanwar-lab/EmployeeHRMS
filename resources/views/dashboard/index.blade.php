@@ -178,6 +178,141 @@
         </div>
     </div>
 
+    <!-- Data Sections -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Employees by Department Chart -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6">
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <span class="text-indigo-500">📊</span> Employees by Department
+            </h2>
+            @if($employeesByDepartment->isEmpty())
+                <div class="flex items-center justify-center p-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <p class="text-slate-500 text-sm font-medium">No employee data available</p>
+                </div>
+            @else
+                <div class="space-y-4">
+                    @foreach($employeesByDepartment as $dept)
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-medium text-slate-700">{{ $dept->department ?? 'Unassigned' }}</span>
+                                <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">{{ $dept->total }}</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2">
+                                <div class="bg-indigo-500 h-2 rounded-full" style="width: {{ $totalEmployees > 0 ? ($dept->total / $totalEmployees) * 100 : 0 }}%"></div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
+        <!-- Recent Joiners -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6">
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <span class="text-emerald-500">🎉</span> Recent Joiners
+            </h2>
+            @if($recentJoiners->isEmpty())
+                <div class="flex items-center justify-center p-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <p class="text-slate-500 text-sm font-medium">No recent joiners found</p>
+                </div>
+            @else
+                <div class="space-y-4">
+                    @foreach($recentJoiners as $employee)
+                        <div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-xl transition-colors border border-transparent hover:border-slate-100">
+                            <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
+                                @if(isset($employee->photo) && $employee->photo)
+                                    <img src="{{ asset('storage/' . $employee->photo) }}" alt="Photo" class="w-full h-full object-cover">
+                                @else
+                                    <div class="w-full h-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">
+                                        {{ substr($employee->emp_name, 0, 1) }}
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-slate-800 truncate">{{ $employee->emp_name }} <span class="text-xs text-slate-400 font-normal">({{ $employee->emp_code }})</span></p>
+                                <p class="text-xs text-slate-500 truncate">{{ $employee->designation ? $employee->designation->title : '-' }} &bull; {{ $employee->department ? $employee->department->name : '-' }}</p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <p class="text-xs font-semibold text-slate-700">{{ \Carbon\Carbon::parse($employee->joining_date)->format('d M, Y') }}</p>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                                    {{ $employee->status }}
+                                </span>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Probation Employees -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6">
+        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <span class="text-rose-500">⏳</span> Probation Employees
+        </h2>
+        @if($probationEmployees->isEmpty())
+            <div class="flex items-center justify-center p-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                <p class="text-slate-500 text-sm font-medium">No employees on probation</p>
+            </div>
+        @else
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-100 bg-slate-50">
+                            <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider rounded-tl-xl">Employee</th>
+                            <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Department</th>
+                            <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Joining Date</th>
+                            <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Days Remaining</th>
+                            <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider rounded-tr-xl text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach($probationEmployees as $probation)
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-3 px-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
+                                            @if(isset($probation->photo) && $probation->photo)
+                                                <img src="{{ asset('storage/' . $probation->photo) }}" alt="Photo" class="w-full h-full object-cover">
+                                            @else
+                                                <div class="w-full h-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs">
+                                                    {{ substr($probation->emp_name, 0, 1) }}
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-slate-800">{{ $probation->emp_name }}</p>
+                                            <p class="text-[10px] text-slate-400 font-semibold">{{ $probation->emp_code }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4 text-sm text-slate-700">{{ $probation->department ? $probation->department->name : '-' }}</td>
+                                <td class="py-3 px-4 text-sm text-slate-700">{{ \Carbon\Carbon::parse($probation->joining_date)->format('d M, Y') }}</td>
+                                <td class="py-3 px-4 text-sm text-slate-700">
+                                    @php
+                                        $joiningDate = \Carbon\Carbon::parse($probation->joining_date);
+                                        $probationEnd = $joiningDate->copy()->addMonths(6);
+                                        $daysRemaining = now()->diffInDays($probationEnd, false);
+                                    @endphp
+                                    @if($daysRemaining > 0)
+                                        <span class="text-amber-600 font-semibold">{{ intval($daysRemaining) }} days</span>
+                                    @else
+                                        <span class="text-rose-600 font-semibold">Overdue</span>
+                                    @endif
+                                </td>
+                                <td class="py-3 px-4 text-right">
+                                    <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                                        {{ $probation->status === 'Probation' ? 'Probation' : $probation->employment_type }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </div>
+
 </div>
 
 @endsection

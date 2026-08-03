@@ -119,14 +119,12 @@
 
         <!-- Department Selector -->
         <div>
-            <select name="department" id="filterDepartment" onchange="this.form.submit()"
+            <select name="department_id" id="filterDepartment" onchange="this.form.submit()"
                     class="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/30 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
                 <option value="">Department dropdown</option>
-                <option value="HR" {{ request('department') == 'HR' ? 'selected' : '' }}>HR</option>
-                <option value="IT" {{ request('department') == 'IT' ? 'selected' : '' }}>IT</option>
-                <option value="Admin" {{ request('department') == 'Admin' ? 'selected' : '' }}>Admin</option>
-                <option value="Finance" {{ request('department') == 'Finance' ? 'selected' : '' }}>Finance</option>
-                <option value="Operations" {{ request('department') == 'Operations' ? 'selected' : '' }}>Operations</option>
+                @foreach($departments as $dept)
+                    <option value="{{ $dept->id }}" {{ request('department_id') == $dept->id ? 'selected' : '' }}>{{ $dept->name }}</option>
+                @endforeach
             </select>
         </div>
 
@@ -186,10 +184,10 @@
                             {{ $employee->emp_name }}
                         </td>
                         <td class="emp-dept px-5 py-4 text-sm font-medium text-slate-700">
-                            {{ $employee->department }}
+                            {{ $employee->department ? $employee->department->name : '-' }}
                         </td>
                         <td class="emp-designation px-5 py-4 text-sm font-medium text-slate-700">
-                            {{ $employee->designation }}
+                            {{ $employee->designation ? $employee->designation->title : '-' }}
                         </td>
                         <td class="emp-status px-5 py-4 text-center" data-status="{{ $employee->status }}">
                             @if($employee->status == 'Active')
