@@ -7,7 +7,7 @@
             <h2 class="text-3xl font-bold"> Edit Employee </h2>
             <p class="mt-2"> Update Employee Information </p>
         </div>
-        <form action="{{ route('employees.update',$employee->id) }}" method="POST" class="p-8">
+        <form action="{{ route('employees.update',$employee->id) }}" method="POST" class="p-8" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 

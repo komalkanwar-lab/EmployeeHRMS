@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\UserRequest;
 
 class UserController extends Controller
 {
@@ -20,17 +21,8 @@ class UserController extends Controller
         return view('users.create', compact('user'));
     }
 
-    public function store(Request $request)
+    public function store(UserRequest $request)
     {
-        $request->validate([
-            'username'  => 'required|unique:users,username',
-            'full_name' => 'required',
-            'email'     => 'required|email|unique:users,email',
-            'password'  => 'required|min:6',
-            'role'      => 'required|in:Admin,HR,Employee',
-            'status'    => 'required|in:Active,Inactive',
-        ]);
-
         User::create([
             'username'  => $request->username,
             'full_name' => $request->full_name,
@@ -49,16 +41,8 @@ class UserController extends Controller
         return view('users.edit', compact('user'));
     }
 
-    public function update(Request $request, User $user)
+    public function update(UserRequest $request, User $user)
     {
-        $request->validate([
-            'username'  => 'required|unique:users,username,' . $user->id,
-            'full_name' => 'required',
-            'email'     => 'required|email|unique:users,email,' . $user->id,
-            'role'      => 'required|in:Admin,HR,Employee',
-            'status'    => 'required|in:Active,Inactive',
-        ]);
-
         $data = [
             'username'  => $request->username,
             'full_name' => $request->full_name,
@@ -68,7 +52,6 @@ class UserController extends Controller
         ];
 
         if ($request->filled('password')) {
-            $request->validate(['password' => 'min:6']);
             $data['password'] = Hash::make($request->password);
         }
 

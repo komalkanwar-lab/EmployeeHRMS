@@ -181,7 +181,18 @@
                             {{ $employee->emp_code }}
                         </td>
                         <td class="emp-name px-5 py-4 text-sm font-semibold text-slate-800">
-                            {{ $employee->emp_name }}
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
+                                    @if($employee->profile_picture)
+                                        <img src="{{ asset('storage/' . $employee->profile_picture) }}" alt="Photo" class="w-full h-full object-cover">
+                                    @else
+                                        <div class="w-full h-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs">
+                                            {{ substr($employee->emp_name, 0, 1) }}
+                                        </div>
+                                    @endif
+                                </div>
+                                <span>{{ $employee->emp_name }}</span>
+                            </div>
                         </td>
                         <td class="emp-dept px-5 py-4 text-sm font-medium text-slate-700">
                             {{ $employee->department ? $employee->department->name : '-' }}

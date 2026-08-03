@@ -53,6 +53,11 @@ class EmployeeController extends Controller
 
     public function store(EmployeeRequest $request)
     {
+        $profilePicturePath = null;
+        if ($request->hasFile('profile_picture')) {
+            $profilePicturePath = $request->file('profile_picture')->store('profile_pictures', 'public');
+        }
+
        $employee = Employee::create([
             'emp_name'        => $request->emp_name,
             'emp_code'        => $request->emp_code,
@@ -77,6 +82,7 @@ class EmployeeController extends Controller
             'pin'             => $request->pin,
             'skills'          => implode(',', $request->skills ?? []),
             'status'          => $request->status,
+            'profile_picture' => $profilePicturePath,
         ]);
 
         User::create([
@@ -109,7 +115,7 @@ class EmployeeController extends Controller
 
     public function update(EmployeeRequest $request, Employee $employee)
     {
-        $employee->update([
+        $data = [
             'emp_name'        => $request->emp_name,
             'emp_code'        => $request->emp_code,
             'gender'          => $request->gender,
@@ -133,7 +139,17 @@ class EmployeeController extends Controller
             'pin'             => $request->pin,
             'skills'          => implode(',', $request->skills ?? []),
             'status'          => $request->status,
-        ]);
+        ];
+
+        if ($request->hasFile('profile_picture')) {
+            // Delete old picture if exists
+            if ($employee->profile_picture) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($employee->profile_picture);
+            }
+            $data['profile_picture'] = $request->file('profile_picture')->store('profile_pictures', 'public');
+        }
+
+        $employee->update($data);
 
         // Sync with associated User model
         $user = User::where('employee_id', $employee->id)->first();
@@ -184,6 +200,7 @@ class EmployeeController extends Controller
             'email' => 'required|email|unique:employees,email,' . $employee->id,
             'mobile' => 'required|digits:10',
             'dob' => 'required|date',
+            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $age = Carbon::parse($request->dob)->age;
@@ -193,7 +210,7 @@ class EmployeeController extends Controller
                 ->withInput();
         }
 
-        $employee->update([
+        $data = [
             'emp_name' => $request->emp_name,
             'gender' => $request->gender,
             'dob' => $request->dob,
@@ -208,7 +225,16 @@ class EmployeeController extends Controller
             'state' => $request->state,
             'country' => $request->country,
             'pin' => $request->pin,
-        ]);
+        ];
+
+        if ($request->hasFile('profile_picture')) {
+            if ($employee->profile_picture) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($employee->profile_picture);
+            }
+            $data['profile_picture'] = $request->file('profile_picture')->store('profile_pictures', 'public');
+        }
+
+        $employee->update($data);
 
         // Sync with associated User model
         $user = User::where('employee_id', $employee->id)->first();

@@ -12,7 +12,7 @@ class UserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,8 +22,22 @@ class UserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
+        $userId = $this->route('user') ? $this->route('user')->id : null;
+
+        $rules = [
+            'username'  => 'required|unique:users,username,' . $userId,
+            'full_name' => 'required',
+            'email'     => 'required|email|unique:users,email,' . $userId,
+            'role'      => 'required|in:Admin,HR,Employee',
+            'status'    => 'required|in:Active,Inactive',
         ];
+
+        if ($this->isMethod('post')) {
+            $rules['password'] = 'required|min:6';
+        } else {
+            $rules['password'] = 'nullable|min:6';
+        }
+
+        return $rules;
     }
 }

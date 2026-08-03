@@ -6,7 +6,7 @@
         <div class="bg-blue-600 text-white p-6 rounded-t-xl">
             <h2 class="text-3xl font-bold"> Add Employee </h2>
         </div>
-        <form action="{{ route('employees.store') }}" method="POST" class="p-8">
+        <form action="{{ route('employees.store') }}" method="POST" class="p-8" enctype="multipart/form-data">
             @csrf
             @include('employee.components.personal-info')
             @include('employee.components.employment-info')

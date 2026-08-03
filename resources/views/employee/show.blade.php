@@ -9,6 +9,18 @@
         <div class="p-8">
             <table class="w-full">
                 <tr class="border-b">
+                    <td class="py-3 font-semibold">Profile Picture</td>
+                    <td class="py-3">
+                        @if($employee->profile_picture)
+                            <img src="{{ asset('storage/' . $employee->profile_picture) }}" alt="Profile Picture" class="w-24 h-24 object-cover rounded-full shadow border">
+                        @else
+                            <div class="w-24 h-24 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-2xl shadow border">
+                                {{ substr($employee->emp_name, 0, 1) }}
+                            </div>
+                        @endif
+                    </td>
+                </tr>
+                <tr class="border-b">
                     <td class="py-3 font-semibold">Employee Name</td>
                     <td>{{ $employee->emp_name }}</td>
                 </tr>
@@ -58,7 +70,25 @@
                 </tr>
                 <tr class="border-b">
                     <td class="py-3 font-semibold">Status</td>
-                    <td>{{ $employee->status }}</td>
+                    <td>
+                        @if($employee->status == 'Active')
+                            <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold border border-emerald-200/50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
+                            </span>
+                        @elseif($employee->status == 'Probation')
+                            <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold border border-amber-200/50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Probation
+                            </span>
+                        @elseif($employee->status == 'Notice Period')
+                            <span class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 px-3 py-1 rounded-full text-xs font-semibold border border-rose-200/50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Notice Period
+                            </span>
+                        @else
+                            <span class="inline-flex items-center gap-1 bg-slate-50 text-slate-700 px-3 py-1 rounded-full text-xs font-semibold border border-slate-200/50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Inactive
+                            </span>
+                        @endif
+                    </td>
                 </tr>
             </table>
 

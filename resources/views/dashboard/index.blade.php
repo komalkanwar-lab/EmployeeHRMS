@@ -220,8 +220,8 @@
                     @foreach($recentJoiners as $employee)
                         <div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-xl transition-colors border border-transparent hover:border-slate-100">
                             <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
-                                @if(isset($employee->photo) && $employee->photo)
-                                    <img src="{{ asset('storage/' . $employee->photo) }}" alt="Photo" class="w-full h-full object-cover">
+                                @if(isset($employee) && $employee->profile_picture)
+                                    <img src="{{ asset('storage/' . $employee->profile_picture) }}" alt="Photo" class="w-full h-full object-cover">
                                 @else
                                     <div class="w-full h-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">
                                         {{ substr($employee->emp_name, 0, 1) }}
@@ -248,7 +248,7 @@
     <!-- Probation Employees -->
     <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6">
         <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-            <span class="text-rose-500">⏳</span> Probation Employees
+            <span class="text-amber-500">⏳</span> Probation Employees
         </h2>
         @if($probationEmployees->isEmpty())
             <div class="flex items-center justify-center p-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
@@ -272,10 +272,10 @@
                                 <td class="py-3 px-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
-                                            @if(isset($probation->photo) && $probation->photo)
-                                                <img src="{{ asset('storage/' . $probation->photo) }}" alt="Photo" class="w-full h-full object-cover">
+                                            @if(isset($probation) && $probation->profile_picture)
+                                                <img src="{{ asset('storage/' . $probation->profile_picture) }}" alt="Photo" class="w-full h-full object-cover">
                                             @else
-                                                <div class="w-full h-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs">
+                                                <div class="w-full h-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xs">
                                                     {{ substr($probation->emp_name, 0, 1) }}
                                                 </div>
                                             @endif
@@ -300,8 +300,9 @@
                                         <span class="text-rose-600 font-semibold">Overdue</span>
                                     @endif
                                 </td>
-                                <td class="py-3 px-4 text-right">
-                                    <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                                <td class="py-3 px-4 text-center">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/50">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                                         {{ $probation->status === 'Probation' ? 'Probation' : $probation->employment_type }}
                                     </span>
                                 </td>

@@ -97,4 +97,23 @@
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
     </div>
+
+    {{-- Profile Picture --}}
+    <div class="col-span-2 md:col-span-1">
+        <label class="label"> Profile Picture </label>
+        <div class="mb-3">
+            @if(isset($employee) && $employee->profile_picture)
+                <img src="{{ asset('storage/' . $employee->profile_picture) }}" alt="Profile Picture" class="w-24 h-24 object-cover rounded-full shadow border">
+            @elseif(isset($employee) && $employee->emp_name)
+                <div class="w-24 h-24 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-2xl shadow border">
+                    {{ substr($employee->emp_name, 0, 1) }}
+                </div>
+            @endif
+        </div>
+        <input type="file" name="profile_picture" class="input p-1" accept=".jpg,.jpeg,.png">
+        <p class="text-xs text-gray-500 mt-1">Accepted formats: JPG, JPEG, PNG. Max size: 2MB.</p>
+        @error('profile_picture')
+            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
 </div>

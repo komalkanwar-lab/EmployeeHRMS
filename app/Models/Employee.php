@@ -17,6 +17,7 @@ class Employee extends Model {
         'email',
         'blood',
         'marital',
+        'profile_picture',
         // Employment Information
         'department_id',
         'designation_id',

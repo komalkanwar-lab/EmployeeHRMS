@@ -35,6 +35,7 @@ class EmployeeRequest extends FormRequest
             'joining_date'  => 'required|date|before_or_equal:today',
             'emp_type'      => 'required|in:Permanent,Contract,Intern',
             'status'        => 'required|in:Active,Probation,Notice Period',
+            'profile_picture'=> 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ];
     }
 
