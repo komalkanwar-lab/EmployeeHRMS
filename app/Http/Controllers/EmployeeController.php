@@ -47,6 +47,7 @@ class EmployeeController extends Controller
 
     public function store(Request $request)
     {
+    
         $request->validate([
             'emp_name'      => 'required',
             'emp_code'      => 'required|unique:employees,emp_code',
