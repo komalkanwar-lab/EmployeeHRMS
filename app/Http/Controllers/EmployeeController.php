@@ -26,7 +26,10 @@ class EmployeeController extends Controller
         }
 
         if ($request->filled('department_id')) {
-            $query->where('department_id', $request->input('department_id'));
+            $deptName = Department::find($request->input('department_id'))?->department_name;
+            if ($deptName) {
+                $query->where('department', $deptName);
+            }
         }
 
         if ($request->filled('status')) {
@@ -34,10 +37,17 @@ class EmployeeController extends Controller
         }
 
         $employees = $query->orderBy('id', 'asc')->paginate(10)->withQueryString();
-        $totalEmployees = Employee::count();
-        $activeEmployees = Employee::where('status', 'Active')->count();
-        $probationEmployees = Employee::where('status', 'Probation')->count();
-        $noticeEmployees = Employee::where('status', 'Notice Period')->count();
+        $stats = \App\Models\Employee::selectRaw('
+            COUNT(id) as total,
+            SUM(CASE WHEN status = "Active" THEN 1 ELSE 0 END) as active,
+            SUM(CASE WHEN status = "Probation" THEN 1 ELSE 0 END) as probation,
+            SUM(CASE WHEN status = "Notice Period" THEN 1 ELSE 0 END) as notice
+        ')->first();
+        
+        $totalEmployees = $stats->total ?? 0;
+        $activeEmployees = $stats->active ?? 0;
+        $probationEmployees = $stats->probation ?? 0;
+        $noticeEmployees = $stats->notice ?? 0;
 
         $departments = Department::all();
         return view('employee.index', compact('employees', 'totalEmployees', 'activeEmployees', 'probationEmployees', 'noticeEmployees', 'departments'));
@@ -67,8 +77,8 @@ class EmployeeController extends Controller
             'email'           => $request->email,
             'blood'           => $request->blood,
             'marital'         => $request->marital,
-            'department_id'   => $request->department_id,
-            'designation_id'  => $request->designation_id,
+            'department'      => Department::find($request->department_id)?->department_name,
+            'designation'     => Designation::find($request->designation_id)?->title,
             'employment_type' => $request->emp_type,
             'joining_date'    => $request->joining_date,
             'manager'         => $request->manager,
@@ -124,8 +134,8 @@ class EmployeeController extends Controller
             'email'           => $request->email,
             'blood'           => $request->blood,
             'marital'         => $request->marital,
-            'department_id'   => $request->department_id,
-            'designation_id'  => $request->designation_id,
+            'department'      => Department::find($request->department_id)?->department_name,
+            'designation'     => Designation::find($request->designation_id)?->title,
             'employment_type' => $request->emp_type,
             'joining_date'    => $request->joining_date,
             'manager'         => $request->manager,

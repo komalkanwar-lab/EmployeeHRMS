@@ -51,7 +51,10 @@
                     </a>
                 </li>
             @endif
-            @if(session('role') === 'Employee')
+        </ul>
+        <p class="px-3 text-[10px] font-bold tracking-widest text-blue-200 uppercase opacity-60 mb-4 mt-8"> User Profile </p>
+        <ul class="space-y-1.5">
+            @if(in_array(session('role'), ['Employee', 'HR']))
                 <li>
                     <a href="{{ route('employee.profile') }}" class="flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('employee.profile*') ? 'bg-white/15 text-white shadow-lg shadow-black/10 font-medium' : 'text-blue-100 hover:bg-white/5 hover:text-white' }}">
                         <i class="fa-solid fa-circle-user text-lg {{ request()->routeIs('employee.profile*') ? 'text-white' : 'text-blue-300' }}"></i>
@@ -59,17 +62,21 @@
                     </a>
                 </li>
             @endif
+            <li>
+                <a href="{{ route('password.change') }}" class="flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('password.change') ? 'bg-white/15 text-white shadow-lg shadow-black/10 font-medium' : 'text-blue-100 hover:bg-white/5 hover:text-white' }}">
+                    <i class="fa-solid fa-key text-lg {{ request()->routeIs('password.change') ? 'text-white' : 'text-blue-300' }}"></i>
+                    <span class="text-sm">Change Password</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 text-blue-100 hover:bg-red-500/20 hover:text-white">
+                    <i class="fa-solid fa-power-off text-lg text-red-300"></i>
+                    <span class="text-sm">Logout</span>
+                </a>
+            </li>
         </ul>
     </div>
-
-    <!-- Pinned Logout Bottom Area -->
-    <div class="p-4 border-t border-white/10 bg-black/10">
-        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
-            @csrf
-        </form>
-        <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-red-200 hover:bg-red-500/20 hover:text-white transition-all duration-200 font-medium">
-            <i class="fa-solid fa-power-off text-lg text-red-300"></i>
-            <span class="text-sm">Logout</span>
-        </a>
-    </div>
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+        @csrf
+    </form>
 </aside>

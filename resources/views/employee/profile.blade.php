@@ -71,11 +71,11 @@
                         </tr>
                         <tr class="border-b">
                             <td class="py-3 font-semibold">Department</td>
-                            <td>{{ $employee->department ? $employee->department->name : '-' }}</td>
+                            <td>{{ $employee->department ?: '-' }}</td>
                         </tr>
                         <tr class="border-b">
                             <td class="py-3 font-semibold">Designation</td>
-                            <td>{{ $employee->designation ? $employee->designation->title : '-' }}</td>
+                            <td>{{ $employee->designation ?: '-' }}</td>
                         </tr>
                         <tr class="border-b">
                             <td class="py-3 font-semibold">Employment Type</td>

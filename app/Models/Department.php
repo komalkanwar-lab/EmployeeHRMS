@@ -12,4 +12,9 @@ class Department extends Model
     {
         return $this->hasMany(Employee::class);
     }
+
+    public function getNameAttribute()
+    {
+        return $this->department_name;
+    }
 }

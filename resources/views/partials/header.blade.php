@@ -48,18 +48,21 @@
                 </button>
 
                 <!-- Profile Dropdown Menu -->
-                <div id="profileDropdown" class="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-slate-100 py-2 shadow-xl ring-1 ring-black/5 hidden transition-all duration-300 z-50">
-                    <div class="px-4 py-2 border-b border-slate-50 text-slate-500 text-[11px] font-bold uppercase tracking-wider"> Account Settings </div>
-                    @if(session('role') === 'Employee')
+                <div id="profileDropdown" class="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-slate-100 py-2 shadow-xl ring-1 ring-black/5 hidden transition-all duration-300 z-50">
+                    <div class="px-4 py-2 border-b border-slate-50 text-slate-500 text-[11px] font-bold uppercase tracking-wider"> My Account </div>
+                    @if(in_array(session('role'), ['Employee', 'HR']))
                         <a href="{{ route('employee.profile') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
-                            <i class="fa-regular fa-user text-slate-400"></i> My Profile
+                            <i class="fa-regular fa-user text-slate-400 w-4"></i> Profile Information
                         </a>
                     @endif
                     <a href="{{ route('password.change') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
-                        <i class="fa-solid fa-key text-slate-400"></i> Change Password
+                        <i class="fa-solid fa-key text-slate-400 w-4"></i> Change Password
                     </a>
-                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors border-t border-slate-100">
-                        <i class="fa-solid fa-power-off text-red-400"></i> Logout
+                    <a href="{{ route('password.change') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                        <i class="fa-solid fa-shield-halved text-slate-400 w-4"></i> Security
+                    </a>
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors border-t border-slate-100 mt-1">
+                        <i class="fa-solid fa-power-off text-red-400 w-4"></i> Logout
                     </a>
                 </div>
             </div>

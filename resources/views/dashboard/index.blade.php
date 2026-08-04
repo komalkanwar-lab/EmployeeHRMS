@@ -234,7 +234,7 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-bold text-slate-800 truncate">{{ $employee->emp_name }} <span class="text-xs text-slate-400 font-normal">({{ $employee->emp_code }})</span></p>
-                                <p class="text-xs text-slate-500 truncate">{{ $employee->designation ? $employee->designation->title : '-' }} &bull; {{ $employee->department ? $employee->department->name : '-' }}</p>
+                                <p class="text-xs text-slate-500 truncate">{{ $employee->designation ?: '-' }} &bull; {{ $employee->department ?: '-' }}</p>
                             </div>
                             <div class="text-right flex-shrink-0">
                                 <p class="text-xs font-semibold text-slate-700">{{ \Carbon\Carbon::parse($employee->joining_date)->format('d M, Y') }}</p>
@@ -267,7 +267,7 @@
                             <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Department</th>
                             <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Joining Date</th>
                             <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Days Remaining</th>
-                            <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider rounded-tr-xl text-right">Status</th>
+                            <th class="py-3 px-4 text-xs font-bold text-slate-500 uppercase tracking-wider rounded-tr-xl text-center">Status</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -275,7 +275,7 @@
                             <tr class="hover:bg-slate-50 transition-colors">
                                 <td class="py-3 px-4">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
+                                        <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
                                             @if(isset($probation) && $probation->profile_picture)
                                                 <img src="{{ asset('storage/' . $probation->profile_picture) }}" alt="Photo" class="w-full h-full object-cover">
                                             @else
@@ -285,12 +285,11 @@
                                             @endif
                                         </div>
                                         <div>
-                                            <p class="text-sm font-bold text-slate-800">{{ $probation->emp_name }}</p>
-                                            <p class="text-[10px] text-slate-400 font-semibold">{{ $probation->emp_code }}</p>
+                                            <p class="text-sm font-bold text-slate-800 truncate">{{ $probation->emp_name }} <span class="text-xs text-slate-400 font-normal">({{ $probation->emp_code }})</span></p>
                                         </div>
                                     </div>
                                 </td>
-                                <td class="py-3 px-4 text-sm text-slate-700">{{ $probation->department ? $probation->department->name : '-' }}</td>
+                                <td class="py-3 px-4 text-sm text-slate-700">{{ $probation->department ?: '-' }}</td>
                                 <td class="py-3 px-4 text-sm text-slate-700">{{ \Carbon\Carbon::parse($probation->joining_date)->format('d M, Y') }}</td>
                                 <td class="py-3 px-4 text-sm text-slate-700">
                                     @php

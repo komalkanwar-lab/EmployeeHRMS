@@ -57,6 +57,18 @@ class UserController extends Controller
 
         $user->update($data);
 
+        // Sync with associated Employee model
+        if ($user->employee_id) {
+            $employee = \App\Models\Employee::find($user->employee_id);
+            if ($employee) {
+                $employee->update([
+                    'emp_name' => $request->full_name,
+                    'email'    => $request->email,
+                    'status'   => $request->status,
+                ]);
+            }
+        }
+
         return redirect()->route('users.index')
             ->with('success', 'User Updated Successfully');
     }

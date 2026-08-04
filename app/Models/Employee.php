@@ -19,8 +19,8 @@ class Employee extends Model {
         'marital',
         'profile_picture',
         // Employment Information
-        'department_id',
-        'designation_id',
+        'department',
+        'designation',
         'employment_type',
         'joining_date',
         'manager',
@@ -48,11 +48,20 @@ class Employee extends Model {
         return $this->hasOne(User::class, 'employee_id');
     }
 
-    public function department() {
-        return $this->belongsTo(Department::class);
+
+    public function getDepartmentIdAttribute()
+    {
+        $deptName = $this->attributes['department'] ?? null;
+        if (!$deptName) return null;
+        $dept = Department::where('department_name', $deptName)->first();
+        return $dept ? $dept->id : null;
     }
 
-    public function designation() {
-        return $this->belongsTo(Designation::class);
+    public function getDesignationIdAttribute()
+    {
+        $desgTitle = $this->attributes['designation'] ?? null;
+        if (!$desgTitle) return null;
+        $desg = Designation::where('designation_name', $desgTitle)->first();
+        return $desg ? $desg->id : null;
     }
 }

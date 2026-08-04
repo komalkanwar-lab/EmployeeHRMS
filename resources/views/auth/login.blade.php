@@ -64,6 +64,8 @@
 
             <div class="mt-6 text-center text-sm text-gray-600">
                 Don't have an account? <a href="{{ route('register') }}" class="text-indigo-600 font-bold hover:underline">Register here</a>
+                <br><br>
+                <a href="{{ route('password.request') }}" class="text-indigo-600 font-bold hover:underline">Forgot Password?</a>
             </div>
 
             <div class="mt-6 text-center text-sm text-gray-500 border-t pt-4">

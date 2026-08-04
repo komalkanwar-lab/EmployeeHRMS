@@ -7,6 +7,13 @@
             <h2 class="text-3xl font-bold"> Edit My Profile </h2>
             <p class="mt-2"> Update your profile information </p>
         </div>
+
+        @if(session('success'))
+            <div class="m-8 mb-0 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded relative" role="alert">
+                <span class="block sm:inline">{{ session('success') }}</span>
+            </div>
+        @endif
+
         <form action="{{ route('employee.profile.update') }}" method="POST" class="p-8" enctype="multipart/form-data">
             @csrf
             @method('PUT')

@@ -23,6 +23,12 @@ Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 Route::get('/register', [\App\Http\Controllers\RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [\App\Http\Controllers\RegisterController::class, 'register'])->name('register.submit');
 
+// Forgot Password
+Route::get('/forgot-password', [\App\Http\Controllers\ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+Route::post('/forgot-password', [\App\Http\Controllers\ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+Route::get('/reset-password/{token}', [\App\Http\Controllers\ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [\App\Http\Controllers\ResetPasswordController::class, 'reset'])->name('password.reset.update');
+
 /*
 |--------------------------------------------------------------------------
 | Protected Routes (All Logged-in Users)
@@ -73,17 +79,6 @@ Route::middleware(['check.login', 'role:Admin'])->group(function () {
     Route::delete('designations/{designation}', [DesignationController::class, 'destroy'])->name('designations.destroy');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Employee Routes
-|--------------------------------------------------------------------------
-*/
-Route::middleware(['check.login', 'role:Employee'])
-    ->prefix('employee')
-    ->name('employee.')
-    ->group(function () {
-        Route::get('/my-profile', [EmployeeController::class, 'myProfile'])
-            ->name('profile');
-    });
+
     
 ?>

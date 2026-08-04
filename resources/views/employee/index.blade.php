@@ -195,10 +195,10 @@
                             </div>
                         </td>
                         <td class="emp-dept px-5 py-4 text-sm font-medium text-slate-700">
-                            {{ $employee->department ? $employee->department->name : '-' }}
+                            {{ $employee->department ?: '-' }}
                         </td>
                         <td class="emp-designation px-5 py-4 text-sm font-medium text-slate-700">
-                            {{ $employee->designation ? $employee->designation->title : '-' }}
+                            {{ $employee->designation ?: '-' }}
                         </td>
                         <td class="emp-status px-5 py-4 text-center" data-status="{{ $employee->status }}">
                             @if($employee->status == 'Active')

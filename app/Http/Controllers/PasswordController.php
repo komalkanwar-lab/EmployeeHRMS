@@ -14,7 +14,7 @@ class PasswordController extends Controller {
     public function update(Request $request) {
         $request->validate([
             'current_password' => 'required',
-            'new_password' => 'required|string|min:6|confirmed',
+            'new_password' => 'required|string|min:8|confirmed',
         ]);
 
         /** @var \App\Models\User $user */
