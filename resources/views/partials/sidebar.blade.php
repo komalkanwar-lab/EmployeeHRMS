@@ -44,14 +44,12 @@
                         <span class="text-sm">Designation Master</span>
                     </a>
                 </li>
-                @if(session('role') === 'Admin')
                 <li>
                     <a href="{{ route('users.index') }}" class="flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('users.*') ? 'bg-white/15 text-white shadow-lg shadow-black/10 font-medium' : 'text-blue-100 hover:bg-white/5 hover:text-white' }}">
                         <i class="fa-solid fa-users-gear text-lg {{ request()->routeIs('users.*') ? 'text-white' : 'text-blue-300' }}"></i>
                         <span class="text-sm">User Master</span>
                     </a>
                 </li>
-                @endif
             @endif
             @if(session('role') === 'Employee')
                 <li>

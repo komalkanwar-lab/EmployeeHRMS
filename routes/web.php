@@ -56,8 +56,9 @@ Route::middleware(['check.login'])->group(function () {
 */
 Route::middleware(['check.login', 'role:Admin,HR'])->group(function () {
     Route::resource('employees', EmployeeController::class)->except(['destroy']);
-    Route::resource('departments', DepartmentController::class);
-    Route::resource('designations', DesignationController::class);
+    Route::resource('departments', DepartmentController::class)->except(['destroy']);
+    Route::resource('designations', DesignationController::class)->except(['destroy']);
+    Route::resource('users', UserController::class)->except(['destroy']);
 });
 
 /*
@@ -67,7 +68,9 @@ Route::middleware(['check.login', 'role:Admin,HR'])->group(function () {
 */
 Route::middleware(['check.login', 'role:Admin'])->group(function () {
     Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
-    Route::resource('users', UserController::class);
+    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::delete('departments/{department}', [DepartmentController::class, 'destroy'])->name('departments.destroy');
+    Route::delete('designations/{designation}', [DesignationController::class, 'destroy'])->name('designations.destroy');
 });
 
 /*

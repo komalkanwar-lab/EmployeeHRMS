@@ -2,7 +2,9 @@
 <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
     @php
         $skills = old('skills');
-        if (is_null($skills)) {
+        if (isset($readonly) && $readonly) {
+            $skills = isset($employee) && $employee->skills ? (is_array($employee->skills) ? $employee->skills : explode(',', $employee->skills)) : [];
+        } elseif (is_null($skills)) {
             if (session()->hasOldInput()) {
                 $skills = [];
             } else {

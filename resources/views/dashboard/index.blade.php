@@ -18,12 +18,14 @@
                 Here's what's happening in your organization today.
             </p>
         </div>
+        @if(in_array(session('role'), ['Admin', 'HR']))
         <div>
             <a href="{{ route('employees.create') }}" class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer">
                 <i class="fa-solid fa-plus text-sm"></i>
                 <span>Add Employee</span>
             </a>
         </div>
+        @endif
     </div>
 
     <!-- Statistics Cards Grid -->
@@ -115,6 +117,7 @@
 
     <!-- Lower Section Grid (Quick Access + Active Session) -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        @if(in_array(session('role'), ['Admin', 'HR']))
         <!-- Quick Access Controls -->
         <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6">
             <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
@@ -149,9 +152,10 @@
                 </a>
             </div>
         </div>
+        @endif
 
         <!-- Active Session Credentials -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6 {{ in_array(session('role'), ['Admin', 'HR']) ? '' : 'lg:col-span-3' }}">
             <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
                 <span class="text-blue-500">🛡️</span> Active Session Credentials
             </h2>

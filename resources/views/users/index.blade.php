@@ -56,6 +56,7 @@
                                        class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white transition-all shadow-sm">
                                         <i class="fa-regular fa-pen-to-square text-sm"></i>
                                     </a>
+                                    @if(session('role') === 'Admin')
                                     <form action="{{ route('users.destroy', $usr->id) }}" method="POST" class="inline-block">
                                         @csrf
                                         @method('DELETE')
@@ -64,6 +65,7 @@
                                             <i class="fa-regular fa-trash-can text-sm"></i>
                                         </button>
                                     </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

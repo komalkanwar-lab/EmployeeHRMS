@@ -91,7 +91,7 @@ class EmployeeController extends Controller
             'username'    => strtolower($employee->emp_code), // or email
             'email'       => $employee->email,
             'password'    => Hash::make('123456'),
-            'role' => (Department::find($request->department_id)?->name == 'HR')
+            'role' => (in_array(Department::find($request->department_id)?->name, ['HR', 'Human Resources']))
                         ? 'HR'
                         : 'Employee',
             'status'      => 'Active',
@@ -187,8 +187,10 @@ class EmployeeController extends Controller
     public function editProfile()
     {
         $employee = Employee::findOrFail(session('employee_id'));
+        $departments = Department::all();
+        $designations = Designation::all();
 
-        return view('employee.edit-profile', compact('employee'));
+        return view('employee.edit-profile', compact('employee', 'departments', 'designations'));
     }
 
     public function updateProfile(Request $request)
