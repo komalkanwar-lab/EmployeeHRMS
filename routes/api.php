@@ -5,4 +5,6 @@ use App\Http\Controllers\Api\EmployeeController;
 
 // Employee REST API
 
-Route::apiResource('employees', EmployeeController::class);
+Route::name("api.")->group(function () {
+    Route::apiResource("employees", EmployeeController::class);
+});
