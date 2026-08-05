@@ -9,10 +9,10 @@ class DesignationSeeder extends Seeder
 {
     public function run(): void
     {
-        Designation::updateOrCreate(['title' => 'Developer'], ['description' => 'Software Developer']);
-        Designation::updateOrCreate(['title' => 'Manager'], ['description' => 'Project Manager']);
-        Designation::updateOrCreate(['title' => 'Analyst'], ['description' => 'Business Analyst']);
-        Designation::updateOrCreate(['title' => 'HR Executive'], ['description' => 'Human Resources Executive']);
-        Designation::updateOrCreate(['title' => 'Sales Executive'], ['description' => 'Sales Executive']);
+        Designation::updateOrCreate(['title' => 'Developer']);
+        Designation::updateOrCreate(['title' => 'Manager']);
+        Designation::updateOrCreate(['title' => 'Analyst']);
+        Designation::updateOrCreate(['title' => 'HR Executive']);
+        Designation::updateOrCreate(['title' => 'Sales Executive']);
     }
 }

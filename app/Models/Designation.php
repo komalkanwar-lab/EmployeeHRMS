@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Designation extends Model
 {
-    protected $fillable = ['title', 'description'];
+    protected $fillable = ['title', 'designation_name', 'status'];
 
     public function employees()
     {
@@ -15,6 +15,11 @@ class Designation extends Model
 
     public function getTitleAttribute()
     {
-        return $this->designation_name;
+        return $this->attributes['designation_name'] ?? $this->attributes['title'] ?? null;
+     }
+
+    public function setTitleAttribute($value)
+    {
+        $this->attributes['designation_name'] = $value;
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Department extends Model
 {
-    protected $fillable = ['name', 'code', 'description'];
+    protected $fillable = ['name', 'department_name', 'status'];
 
     public function employees()
     {
@@ -15,6 +15,11 @@ class Department extends Model
 
     public function getNameAttribute()
     {
-        return $this->department_name;
+        return $this->attributes['department_name'] ?? $this->attributes['name'] ?? null;
+    }
+
+    public function setNameAttribute($value)
+    {
+        $this->attributes['department_name'] = $value;
     }
 }

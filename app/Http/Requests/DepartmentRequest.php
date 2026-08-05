@@ -24,8 +24,7 @@ class DepartmentRequest extends FormRequest
         $departmentId = $this->route('department') ? $this->route('department')->id : null;
 
         return [
-            'name' => 'required|unique:departments,name,' . $departmentId,
-            'code' => 'required|unique:departments,code,' . $departmentId,
+            'name' => 'required|unique:departments,department_name,' . $departmentId,
         ];
     }
 }

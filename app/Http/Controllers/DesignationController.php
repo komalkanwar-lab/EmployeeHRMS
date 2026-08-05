@@ -13,7 +13,7 @@ class DesignationController extends Controller
         $search = $request->input('search');
 
         $designations = Designation::when($search, function ($query, $search) {
-            $query->where('title', 'like', "%{$search}%");
+            $query->where('designation_name', 'like', "%{$search}%");
         })->paginate(10);
         
         $designations->appends(['search' => $search]);

@@ -10,18 +10,9 @@
             @csrf
             @method('PUT')
             <div>
-                <label class="block text-sm font-semibold text-slate-700">Department Code</label>
-                <input type="text" name="code" value="{{ old('code', $department->code) }}" class="w-full mt-2 border rounded-lg p-3 focus:ring-2 focus:ring-blue-500">
-                @error('code') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-            </div>
-            <div>
                 <label class="block text-sm font-semibold text-slate-700">Department Name</label>
                 <input type="text" name="name" value="{{ old('name', $department->name) }}" class="w-full mt-2 border rounded-lg p-3 focus:ring-2 focus:ring-blue-500">
                 @error('name') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-            </div>
-            <div>
-                <label class="block text-sm font-semibold text-slate-700">Description</label>
-                <textarea name="description" class="w-full mt-2 border rounded-lg p-3 focus:ring-2 focus:ring-blue-500">{{ old('description', $department->description) }}</textarea>
             </div>
             <div class="flex gap-4">
                 <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-lg font-semibold">Update</button>

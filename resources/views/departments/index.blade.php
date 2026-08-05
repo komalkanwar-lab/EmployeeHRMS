@@ -42,8 +42,7 @@
                 <thead class="bg-gradient-employee-card text-white">
                     <tr>
                         <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-center w-[10%]">S.No</th>
-                        <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-left w-[20%]">Department Code</th>
-                        <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-left w-[40%]">Department Name</th>
+                        <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-left w-[60%]">Department Name</th>
                         <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-center w-[30%]">Actions</th>
                     </tr>
                 </thead>
@@ -52,7 +51,6 @@
                     @forelse($departments as $dept)
                         <tr class="hover:bg-slate-50 transition-colors">
                             <td class="px-5 py-4 text-center text-sm font-semibold text-slate-500">{{ $s_no++ }}</td>
-                            <td class="px-5 py-4 text-sm font-bold text-blue-600">{{ $dept->code }}</td>
                             <td class="px-5 py-4 text-sm font-semibold text-slate-800">{{ $dept->name }}</td>
                             <td class="px-5 py-4">
                                 <div class="flex justify-center items-center gap-1.5">
@@ -75,7 +73,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-12 text-slate-400">No Departments Found</td>
+                            <td colspan="3" class="text-center py-12 text-slate-400">No Departments Found</td>
                         </tr>
                     @endforelse
                 </tbody>

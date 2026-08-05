@@ -24,7 +24,7 @@ class DesignationRequest extends FormRequest
         $designationId = $this->route('designation') ? $this->route('designation')->id : null;
 
         return [
-            'title' => 'required|unique:designations,title,' . $designationId,
+            'title' => 'required|unique:designations,designation_name,' . $designationId,
         ];
     }
 }
