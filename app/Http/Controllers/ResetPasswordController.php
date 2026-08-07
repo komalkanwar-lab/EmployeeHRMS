@@ -32,8 +32,8 @@ class ResetPasswordController extends Controller
             return back()->withInput($request->only('email'))->withErrors(['email' => 'Invalid token!']);
         }
 
-        // Check if token expired (e.g. 60 mins)
-        if (Carbon::parse($resetToken->created_at)->addMinutes(60)->isPast()) {
+        // Check if token expired (e.g. 5 mins)
+        if (Carbon::parse($resetToken->created_at)->addMinutes(5)->isPast()) {
             return back()->withInput($request->only('email'))->withErrors(['email' => 'Token has expired!']);
         }
 
