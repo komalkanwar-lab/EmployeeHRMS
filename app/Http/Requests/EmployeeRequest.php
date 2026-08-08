@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Carbon\Carbon;
 
 class EmployeeRequest extends FormRequest
 {
@@ -18,49 +18,91 @@ class EmployeeRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
-        $employeeId = $this->route('employee') ? $this->route('employee')->id : null;
-
         return [
-            'emp_name'      => 'required',
-            'emp_code'      => 'required|unique:employees,emp_code,' . $employeeId,
-            'email'         => 'required|email|unique:employees,email,' . $employeeId,
-            'mobile'        => 'required|digits:10',
-            'dob'           => 'required|date|before:' . Carbon::now()->subYears(18)->format('Y-m-d'),
-            'department_id' => 'required|exists:departments,id',
-            'designation_id'=> 'required|exists:designations,id',
-            'joining_date'  => 'required|date|before_or_equal:today',
-            'emp_type'      => 'required|in:Permanent,Contract,Intern',
-            'status'        => 'required|in:Active,Probation,Notice Period',
-            'profile_picture'=> 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'emp_name' => 'required|string|max:255',
+        'emp_code' => [
+                'required',
+                Rule::unique('employees', 'emp_code')->ignore($employeeId)
+            ],
+
+            'email' => [
+                'required',
+                'email',
+                Rule::unique('employees', 'email')->ignore($employeeId)
+            ],
+
+            'mobile' => 'required|digits:10',
+
+            'gender' => 'nullable',
+
+            'dob' => 'required|date',
+
+            'blood' => 'nullable',
+
+            'marital' => 'nullable',
+
+            'department' => 'required',
+
+            'designation' => 'required',
+
+            'joining_date' => 'required|date|before_or_equal:today',
+
+            'emp_type' => 'required|in:Permanent,Contract,Intern',
+
+            'status' => 'required|in:Active,Probation,Notice Period',
+
+            'address1' => 'nullable',
+
+            'address2' => 'nullable',
+
+            'city' => 'nullable',
+
+            'state' => 'nullable',
+
+            'country' => 'nullable',
+
+            'pin' => 'nullable',
+
+            'skills' => 'nullable|array',
+
+            'skills.*' => 'string'
         ];
     }
 
-    public function messages(): array
+ public function messages(): array
     {
         return [
-            'emp_name.required'             => 'Employee Name is mandatory.',
-            'emp_code.required'             => 'Employee Code is mandatory.',
-            'emp_code.unique'               => 'Employee Code must be unique.',
-            'email.required'                => 'Email Address is mandatory.',
-            'email.email'                   => 'Email must be in a valid format.',
-            'email.unique'                  => 'Email Address must be unique.',
-            'mobile.required'               => 'Mobile number is mandatory.',
-            'mobile.digits'                 => 'Mobile number must contain exactly 10 digits.',
-            'department_id.required'        => 'Department must be selected.',
-            'department_id.exists'          => 'Selected Department is invalid.',
-            'designation_id.required'       => 'Designation must be selected.',
-            'designation_id.exists'         => 'Selected Designation is invalid.',
-            'joining_date.required'         => 'Date of Joining is mandatory.',
-            'joining_date.before_or_equal'  => 'Date of Joining cannot be a future date.',
-            'emp_type.required'             => 'Employment Type is mandatory.',
-            'emp_type.in'                   => 'Invalid Employment Type selected.',
-            'status.required'               => 'Employment Status is mandatory.',
-            'status.in'                     => 'Invalid Employment Status selected.',
-            'dob.before'                    => 'Employee should be at least 18 years old.',
+
+            'emp_name.required' => 'Employee Name is mandatory.',
+
+            'emp_code.required' => 'Employee Code is mandatory.',
+
+            'emp_code.unique' => 'Employee Code already exists.',
+
+            'email.required' => 'Email is mandatory.',
+
+            'email.email' => 'Invalid Email Format.',
+
+            'email.unique' => 'Email already exists.',
+
+            'mobile.required' => 'Mobile Number is mandatory.',
+
+            'mobile.digits' => 'Mobile Number must be exactly 10 digits.',
+
+            'department.required' => 'Please select Department.',
+
+            'designation.required' => 'Please select Designation.',
+
+            'joining_date.required' => 'Joining Date is required.',
+
+            'joining_date.before_or_equal' => 'Joining Date cannot be in the future.',
+
+            'other_designation.required_if' => 'Please enter Designation.'
         ];
     }
+
 }
